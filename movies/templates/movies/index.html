@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row mb-3">
+    <div class="col mx-auto">
+      <h2>List of Movies</h2>
+      <hr />
+      <form method="GET" class="mb-3">
+        <div class="row g-2 align-items-center">
+          <div class="col-auto">
+            <div class="input-group">
+              <span class="input-group-text">Search</span>
+              <input
+                type="text"
+                class="form-control"
+                name="search"
+                placeholder="e.g. Avatar"
+                value="{{ template_data.search_term|default:'' }}"
+              />
+            </div>
+          </div>
+          <div class="col-auto">
+            <button class="btn bg-dark text-white" type="submit">Search</button>
+          </div>
+        </div>
+      </form>
+
+      {% if template_data.search_term %}
+        <p class="text-muted">Showing results for: “{{ template_data.search_term }}”</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="row">
+    {% for movie in template_data.movies %}
+      <div class="col-md-4 col-lg-3 mb-3">
+        <div class="p-2 card align-items-center pt-4">
+          {% if movie.image %}
+            <img src="{{ movie.image.url }}" class="card-img-top rounded img-card-200" alt="{{ movie.name }}">
+          {% else %}
+            <img src="{% static 'img/placeholder-200.png' %}" class="card-img-top rounded img-card-200" alt="No image">
+          {% endif %}
+          <div class="card-body text-center">
+            <a href="{% url 'movies.show' id=movie.id %}" class="btn bg-dark text-white">
+              {{ movie.name }}
+            </a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-warning">No movies found.</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
